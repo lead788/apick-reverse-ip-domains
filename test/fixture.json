@@ -1,0 +1,48 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "203.0.113.10"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/reverse_ip": {
+      "domain_count": "2",
+      "domains": [
+        {
+          "name": "kns.kornet.net",
+          "last_resolved": "2026-10-18"
+        },
+        {
+          "name": "example.com",
+          "last_resolved": "2025-03-02"
+        }
+      ],
+      "cost": 100
+    }
+  },
+  "expect": {
+    "도메인": "kns.kornet.net",
+    "마지막 확인일": "2026-10-18"
+  },
+  "expectedRows": [
+    {
+      "입력값": "203.0.113.10",
+      "도메인": "kns.kornet.net",
+      "마지막 확인일": "2026-10-18",
+      "처리상태": "완료"
+    },
+    {
+      "입력값": "203.0.113.10",
+      "도메인": "example.com",
+      "마지막 확인일": "2025-03-02",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/reverse_ip"
+  ],
+  "expectedFirstParams": {
+    "ip": "203.0.113.10"
+  }
+}

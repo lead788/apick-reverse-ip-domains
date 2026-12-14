@@ -1,0 +1,25 @@
+{
+  "name": "apick-reverse-ip-domains",
+  "version": "1.0.0",
+  "description": "동일 IP 도메인 조회 — IP 하나에 연결된 도메인 목록과 마지막 확인일을 조회해 같은 서버를 쓰는 사이트를 찾습니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "reverse-ip-domains": "bin/reverse-ip-domains.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/reverse-ip-domains.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "dns",
+    "security"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

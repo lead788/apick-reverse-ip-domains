@@ -1,0 +1,48 @@
+{
+  "id": "apick-reverse-ip-domains",
+  "bin": "reverse-ip-domains",
+  "title": "동일 IP 도메인 조회",
+  "description": "IP 하나에 연결된 도메인 목록과 마지막 확인일을 조회해 같은 서버를 쓰는 사이트를 찾습니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "ip"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/reverse_ip",
+      "params": {
+        "ip": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "도메인",
+      "path": [
+        "name"
+      ]
+    },
+    {
+      "name": "마지막 확인일",
+      "path": [
+        "last_resolved"
+      ],
+      "fmt": "date"
+    }
+  ],
+  "rows": {
+    "path": [
+      "domains"
+    ]
+  },
+  "summary": [
+    {
+      "type": "unique",
+      "col": "도메인",
+      "title": "도메인 수"
+    }
+  ]
+}
